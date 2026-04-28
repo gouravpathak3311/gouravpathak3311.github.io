@@ -1,0 +1,1087 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Gourav Pathak · Customer Success × Onboarding</title>
+<meta name="description" content="Post-sale partner. Onboarding architect. NRR engineer. Helping B2B SaaS customers go live faster, expand, and stay, 3+ years driving 110% NRR from Paris." />
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --bg: #0a1410;
+    --bg-2: #0d1a15;
+    --bg-3: #122019;
+    --surface: #0f1c17;
+    --surface-2: #15251e;
+    --border: #1c3128;
+    --border-strong: #244035;
+    --green: #2DE0A0;
+    --green-2: #1FBF87;
+    --green-soft: #2DE0A020;
+    --green-glow: #2DE0A040;
+    --text: #E6F2EC;
+    --text-dim: #9DB3A8;
+    --text-faint: #6B8478;
+    --radius: 14px;
+    --radius-lg: 22px;
+    --shadow-glow: 0 0 40px -10px var(--green-glow);
+  }
+
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  html { scroll-behavior: smooth; }
+  body {
+    font-family: 'Inter', system-ui, -apple-system, sans-serif;
+    background: var(--bg);
+    color: var(--text);
+    line-height: 1.55;
+    -webkit-font-smoothing: antialiased;
+    overflow-x: hidden;
+  }
+
+  /* Ambient background */
+  body::before {
+    content: '';
+    position: fixed;
+    inset: 0;
+    background:
+      radial-gradient(60% 50% at 80% 10%, rgba(45,224,160,0.10), transparent 60%),
+      radial-gradient(50% 40% at 10% 30%, rgba(45,224,160,0.06), transparent 60%),
+      radial-gradient(40% 30% at 50% 90%, rgba(45,224,160,0.05), transparent 60%);
+    z-index: -1;
+    pointer-events: none;
+  }
+
+  /* Navigation */
+  nav.top {
+    position: fixed;
+    top: 0; left: 0; right: 0;
+    padding: 22px 56px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    z-index: 100;
+    transition: all 0.3s ease;
+    backdrop-filter: blur(0px);
+  }
+  nav.top.scrolled {
+    background: rgba(10, 20, 16, 0.72);
+    backdrop-filter: blur(14px);
+    border-bottom: 1px solid var(--border);
+    padding: 16px 56px;
+  }
+  .logo {
+    font-family: 'JetBrains Mono', monospace;
+    font-weight: 700;
+    font-size: 20px;
+    color: var(--green);
+    letter-spacing: 0.5px;
+  }
+  .nav-links {
+    display: flex;
+    gap: 38px;
+    list-style: none;
+  }
+  .nav-links a {
+    color: var(--text-dim);
+    text-decoration: none;
+    font-size: 14.5px;
+    font-weight: 500;
+    transition: color 0.2s;
+    position: relative;
+  }
+  .nav-links a:hover, .nav-links a.active { color: var(--green); }
+  .nav-links a.active::after {
+    content: '';
+    position: absolute;
+    left: 0; right: 0; bottom: -6px;
+    height: 1.5px;
+    background: var(--green);
+    border-radius: 2px;
+  }
+  .nav-toggle { display: none; }
+
+  /* Layout */
+  section { padding: 120px 56px; max-width: 1280px; margin: 0 auto; }
+  .section-head { margin-bottom: 56px; }
+  .section-tag {
+    display: inline-block;
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 13px;
+    color: var(--green);
+    border: 1px solid var(--green);
+    padding: 6px 14px;
+    border-radius: 999px;
+    margin-bottom: 16px;
+  }
+  .section-title {
+    font-size: clamp(36px, 4.5vw, 56px);
+    font-weight: 800;
+    letter-spacing: -1.5px;
+    line-height: 1.05;
+    margin-bottom: 16px;
+  }
+  .section-subtitle {
+    color: var(--text-dim);
+    font-size: 17px;
+    max-width: 640px;
+  }
+
+  /* Hero */
+  .hero {
+    min-height: 100vh;
+    padding-top: 140px;
+    padding-bottom: 80px;
+    display: grid;
+    grid-template-columns: 1.4fr 1fr;
+    gap: 60px;
+    align-items: center;
+  }
+  .hero-pill {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    padding: 8px 18px;
+    border: 1px solid var(--green);
+    border-radius: 999px;
+    color: var(--green);
+    font-size: 14px;
+    font-weight: 500;
+    margin-bottom: 36px;
+  }
+  .hero h1 {
+    font-size: clamp(40px, 5.5vw, 76px);
+    font-weight: 800;
+    letter-spacing: -2.5px;
+    line-height: 1;
+    margin-bottom: 28px;
+    color: var(--green);
+    white-space: nowrap;
+  }
+  .hero p.lede {
+    font-size: clamp(18px, 1.5vw, 22px);
+    color: var(--text-dim);
+    max-width: 560px;
+    margin-bottom: 40px;
+    line-height: 1.5;
+  }
+  .hero-actions {
+    display: flex;
+    gap: 14px;
+    flex-wrap: wrap;
+    margin-bottom: 24px;
+  }
+  .btn {
+    display: inline-flex;
+    align-items: center;
+    gap: 10px;
+    padding: 16px 28px;
+    border-radius: 999px;
+    text-decoration: none;
+    font-weight: 600;
+    font-size: 15px;
+    transition: transform 0.18s, box-shadow 0.18s, background 0.18s;
+    cursor: pointer;
+    border: 1px solid transparent;
+  }
+  .btn-primary {
+    background: var(--green);
+    color: #06120D;
+    box-shadow: 0 8px 24px -8px var(--green-glow);
+  }
+  .btn-primary:hover { transform: translateY(-1px); box-shadow: 0 14px 30px -8px var(--green-glow); }
+  .btn-secondary {
+    background: #0a120E;
+    color: var(--text);
+    border-color: var(--border-strong);
+  }
+  .btn-secondary:hover { border-color: var(--green); color: var(--green); }
+  .hero .linkedin-pill {
+    display: inline-block;
+    padding: 8px 18px;
+    border: 1px solid var(--border-strong);
+    border-radius: 999px;
+    color: var(--green);
+    font-size: 13.5px;
+    text-decoration: none;
+    transition: border-color 0.2s;
+  }
+  .hero .linkedin-pill:hover { border-color: var(--green); }
+
+  .avatar-wrap {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    position: relative;
+  }
+  .avatar {
+    width: clamp(280px, 28vw, 380px);
+    aspect-ratio: 1;
+    border-radius: 50%;
+    background: linear-gradient(135deg, #1c3128 0%, #0d1a15 100%);
+    border: 3px solid var(--green);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    color: var(--green);
+    box-shadow: 0 0 80px -20px var(--green-glow), inset 0 0 60px -20px rgba(45,224,160,0.15);
+    position: relative;
+    overflow: hidden;
+  }
+  .avatar img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    border-radius: 50%;
+    display: block;
+  }
+  .avatar::after {
+    content: '';
+    position: absolute;
+    inset: -3px;
+    border-radius: 50%;
+    background: conic-gradient(from 180deg, transparent 0%, var(--green) 50%, transparent 100%);
+    opacity: 0.3;
+    animation: spin 8s linear infinite;
+    z-index: -1;
+  }
+  @keyframes spin { to { transform: rotate(360deg); } }
+
+  .scroll-cue {
+    position: absolute;
+    bottom: 30px;
+    left: 50%;
+    transform: translateX(-50%);
+    color: var(--text-faint);
+    font-size: 22px;
+    animation: bounce 2s infinite;
+  }
+  @keyframes bounce {
+    0%, 100% { transform: translate(-50%, 0); opacity: 0.4; }
+    50% { transform: translate(-50%, 8px); opacity: 1; }
+  }
+
+  /* KPIs */
+  .kpi-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+    gap: 18px;
+  }
+  .kpi-card {
+    background: linear-gradient(180deg, var(--surface) 0%, var(--bg-2) 100%);
+    border: 1px solid var(--border);
+    border-radius: var(--radius-lg);
+    padding: 32px 28px;
+    transition: transform 0.25s, border-color 0.25s, box-shadow 0.25s;
+    position: relative;
+    overflow: hidden;
+  }
+  .kpi-card::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background: radial-gradient(60% 60% at 0% 0%, var(--green-soft), transparent 70%);
+    opacity: 0;
+    transition: opacity 0.3s;
+  }
+  .kpi-card:hover { transform: translateY(-4px); border-color: var(--green); box-shadow: var(--shadow-glow); }
+  .kpi-card:hover::before { opacity: 1; }
+  .kpi-num {
+    font-size: clamp(40px, 4vw, 54px);
+    font-weight: 800;
+    color: var(--green);
+    letter-spacing: -2px;
+    line-height: 1;
+    margin-bottom: 10px;
+    font-family: 'Inter', sans-serif;
+    position: relative;
+    word-break: break-word;
+    overflow-wrap: anywhere;
+  }
+  .kpi-num.long {
+    font-size: clamp(26px, 2.6vw, 36px);
+    letter-spacing: -1.2px;
+    white-space: nowrap;
+  }
+  .kpi-label {
+    color: var(--text);
+    font-weight: 600;
+    font-size: 15px;
+    margin-bottom: 6px;
+    position: relative;
+  }
+  .kpi-sub {
+    color: var(--text-faint);
+    font-size: 13px;
+    position: relative;
+  }
+
+  /* Experience timeline */
+  .timeline {
+    position: relative;
+    padding-left: 40px;
+  }
+  .timeline::before {
+    content: '';
+    position: absolute;
+    left: 11px;
+    top: 8px;
+    bottom: 8px;
+    width: 1.5px;
+    background: linear-gradient(180deg, var(--green) 0%, var(--border-strong) 100%);
+  }
+  .exp-item {
+    position: relative;
+    margin-bottom: 48px;
+  }
+  .exp-item::before {
+    content: '';
+    position: absolute;
+    left: -34px;
+    top: 8px;
+    width: 16px; height: 16px;
+    border-radius: 50%;
+    background: var(--bg);
+    border: 2px solid var(--green);
+    box-shadow: 0 0 0 4px rgba(45,224,160,0.12);
+  }
+  .exp-card {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    padding: 28px 32px;
+    transition: border-color 0.25s, transform 0.25s;
+  }
+  .exp-card:hover { border-color: var(--border-strong); transform: translateX(4px); }
+  .exp-head {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-start;
+    flex-wrap: wrap;
+    gap: 12px;
+    margin-bottom: 6px;
+  }
+  .exp-role {
+    font-size: 20px;
+    font-weight: 700;
+    color: var(--text);
+  }
+  .exp-date {
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 12.5px;
+    color: var(--green);
+    background: var(--green-soft);
+    padding: 4px 12px;
+    border-radius: 6px;
+    white-space: nowrap;
+  }
+  .exp-company {
+    color: var(--text-dim);
+    font-size: 14.5px;
+    margin-bottom: 18px;
+  }
+  .exp-company b { color: var(--text); font-weight: 600; }
+  .exp-bullets {
+    list-style: none;
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+  }
+  .exp-bullets li {
+    color: var(--text-dim);
+    font-size: 14.5px;
+    padding-left: 22px;
+    position: relative;
+    line-height: 1.55;
+  }
+  .exp-bullets li::before {
+    content: '▹';
+    position: absolute;
+    left: 0;
+    color: var(--green);
+  }
+
+  /* Workflows */
+  .workflow-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+    gap: 20px;
+  }
+  .wf-card {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: var(--radius-lg);
+    padding: 30px;
+    transition: border-color 0.25s, transform 0.25s;
+    display: flex;
+    flex-direction: column;
+    gap: 18px;
+  }
+  .wf-card:hover { border-color: var(--green); transform: translateY(-4px); }
+  .wf-icon {
+    width: 46px; height: 46px;
+    border-radius: 12px;
+    background: var(--green-soft);
+    display: flex; align-items: center; justify-content: center;
+    color: var(--green);
+    font-size: 22px;
+  }
+  .wf-title {
+    font-size: 18px;
+    font-weight: 700;
+    color: var(--text);
+  }
+  .wf-desc {
+    color: var(--text-dim);
+    font-size: 14.5px;
+    line-height: 1.6;
+  }
+  .wf-flow {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 6px;
+    align-items: center;
+    margin-top: auto;
+    padding-top: 14px;
+    border-top: 1px dashed var(--border);
+  }
+  .wf-flow span {
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 11.5px;
+    background: var(--bg-3);
+    color: var(--text);
+    padding: 4px 10px;
+    border-radius: 6px;
+    border: 1px solid var(--border);
+  }
+  .wf-flow .arrow { color: var(--green); font-weight: 700; padding: 0; background: none; border: none; }
+  .wf-result {
+    color: var(--green);
+    font-size: 13px;
+    font-weight: 600;
+    font-family: 'JetBrains Mono', monospace;
+  }
+
+  /* Skills */
+  .skills-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+    gap: 24px;
+  }
+  .skill-group {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: var(--radius-lg);
+    padding: 28px;
+  }
+  .skill-group h3 {
+    font-size: 13px;
+    font-weight: 600;
+    text-transform: uppercase;
+    letter-spacing: 1.5px;
+    color: var(--green);
+    font-family: 'JetBrains Mono', monospace;
+    margin-bottom: 18px;
+  }
+  .chip-list {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+  }
+  .chip {
+    background: var(--bg-3);
+    border: 1px solid var(--border);
+    color: var(--text);
+    padding: 7px 13px;
+    border-radius: 8px;
+    font-size: 13.5px;
+    transition: all 0.2s;
+  }
+  .chip:hover { border-color: var(--green); color: var(--green); }
+  .lang-list {
+    display: flex;
+    flex-direction: column;
+    gap: 14px;
+  }
+  .lang-row {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    font-size: 14.5px;
+  }
+  .lang-row .level {
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 12px;
+    color: var(--green);
+    background: var(--green-soft);
+    padding: 3px 10px;
+    border-radius: 5px;
+  }
+
+  /* Education */
+  .edu-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
+    gap: 20px;
+  }
+  .edu-card {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: var(--radius-lg);
+    padding: 28px;
+    display: flex;
+    gap: 18px;
+    transition: border-color 0.25s;
+  }
+  .edu-card:hover { border-color: var(--green); }
+  .edu-icon {
+    width: 44px; height: 44px;
+    background: var(--green-soft);
+    border-radius: 10px;
+    display: flex; align-items: center; justify-content: center;
+    color: var(--green);
+    flex-shrink: 0;
+    font-size: 20px;
+  }
+  .edu-degree { font-size: 17px; font-weight: 700; margin-bottom: 4px; }
+  .edu-school { color: var(--text-dim); font-size: 14px; margin-bottom: 8px; }
+  .edu-date { font-family: 'JetBrains Mono', monospace; font-size: 12px; color: var(--green); }
+
+  /* Contact */
+  #contact {
+    text-align: center;
+    padding-bottom: 60px;
+  }
+  .contact-card {
+    background: linear-gradient(180deg, var(--surface) 0%, var(--bg-2) 100%);
+    border: 1px solid var(--border);
+    border-radius: var(--radius-lg);
+    padding: 64px 40px;
+    max-width: 720px;
+    margin: 0 auto;
+    text-align: center;
+    position: relative;
+    overflow: hidden;
+  }
+  .contact-card::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background: radial-gradient(60% 80% at 50% 0%, var(--green-soft), transparent 60%);
+    pointer-events: none;
+  }
+  .contact-card h2 {
+    font-size: clamp(32px, 4vw, 48px);
+    font-weight: 800;
+    letter-spacing: -1.5px;
+    margin-bottom: 14px;
+    position: relative;
+  }
+  .contact-card p {
+    color: var(--text-dim);
+    font-size: 17px;
+    max-width: 480px;
+    margin: 0 auto 32px;
+    position: relative;
+  }
+  .contact-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+    gap: 12px;
+    max-width: 600px;
+    margin: 0 auto;
+    position: relative;
+  }
+  .contact-row {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    padding: 14px 18px;
+    background: var(--bg-3);
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    color: var(--text);
+    text-decoration: none;
+    font-size: 14px;
+    transition: all 0.2s;
+  }
+  .contact-row:hover { border-color: var(--green); transform: translateY(-2px); }
+  .contact-row .ic {
+    color: var(--green);
+    font-size: 16px;
+  }
+
+  footer {
+    text-align: center;
+    padding: 40px 24px;
+    color: var(--text-faint);
+    font-size: 13px;
+    border-top: 1px solid var(--border);
+  }
+  footer a { color: var(--green); text-decoration: none; }
+
+  /* Reveal animation */
+  .reveal {
+    opacity: 0;
+    transform: translateY(24px);
+    transition: opacity 0.7s ease, transform 0.7s ease;
+  }
+  .reveal.in { opacity: 1; transform: translateY(0); }
+
+  /* Responsive */
+  @media (max-width: 900px) {
+    nav.top { padding: 16px 24px; }
+    nav.top.scrolled { padding: 12px 24px; }
+    .nav-links { display: none; gap: 22px; }
+    .nav-links.open {
+      display: flex;
+      position: absolute;
+      top: 100%;
+      left: 0; right: 0;
+      flex-direction: column;
+      background: var(--bg-2);
+      border-bottom: 1px solid var(--border);
+      padding: 18px 24px;
+    }
+    .nav-toggle {
+      display: flex;
+      flex-direction: column;
+      gap: 4px;
+      background: none;
+      border: none;
+      cursor: pointer;
+      padding: 8px;
+    }
+    .nav-toggle span {
+      width: 22px; height: 2px;
+      background: var(--text);
+      border-radius: 2px;
+    }
+    section { padding: 80px 24px; }
+    .hero {
+      grid-template-columns: 1fr;
+      text-align: center;
+      gap: 40px;
+      padding-top: 110px;
+    }
+    .hero-actions { justify-content: center; }
+    .avatar-wrap { order: -1; }
+    .exp-head { flex-direction: column; }
+  }
+  @media (max-width: 500px) {
+    .hero h1 { letter-spacing: -1.5px; font-size: clamp(32px, 9vw, 44px); }
+    .timeline { padding-left: 28px; }
+    .exp-item::before { left: -28px; width: 12px; height: 12px; }
+    .exp-card { padding: 22px; }
+  }
+
+  /* Selection */
+  ::selection { background: var(--green); color: #06120D; }
+
+  /* Scrollbar */
+  ::-webkit-scrollbar { width: 10px; }
+  ::-webkit-scrollbar-track { background: var(--bg); }
+  ::-webkit-scrollbar-thumb { background: var(--border-strong); border-radius: 6px; }
+  ::-webkit-scrollbar-thumb:hover { background: var(--green-2); }
+</style>
+</head>
+<body>
+
+<!-- Navigation -->
+<nav class="top" id="topNav">
+  <div class="logo">GP</div>
+  <button class="nav-toggle" id="navToggle" aria-label="Toggle menu">
+    <span></span><span></span><span></span>
+  </button>
+  <ul class="nav-links" id="navLinks">
+    <li><a href="#about" class="active">About</a></li>
+    <li><a href="#kpis">KPIs</a></li>
+    <li><a href="#experience">Experience</a></li>
+    <li><a href="#workflows">Workflows</a></li>
+    <li><a href="#skills">Skills</a></li>
+    <li><a href="#education">Education</a></li>
+    <li><a href="#contact">Contact</a></li>
+  </ul>
+</nav>
+
+<!-- Hero / About -->
+<section id="about" class="hero">
+  <div class="hero-text">
+    <div class="hero-pill">Customer Success × Onboarding</div>
+    <h1>Gourav Pathak</h1>
+    <p class="lede">Post-sale partner helping B2B SaaS customers go live faster, expand, and stay. 3+ years orchestrating onboarding, retention &amp; expansion at Greenly, owning a portfolio that delivered <b style="color:var(--text)">110% NRR</b> and <b style="color:var(--text)">40% of company growth</b>.</p>
+    <div class="hero-actions">
+      <a href="Gourav-Pathak-CV.pdf" download class="btn btn-primary">
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>
+        Download CV
+      </a>
+      <a href="#contact" class="btn btn-secondary">
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"/><polyline points="22,6 12,13 2,6"/></svg>
+        Get in Touch
+      </a>
+    </div>
+    <a href="https://linkedin.com/in/gouravpathak88" target="_blank" rel="noopener" class="linkedin-pill">linkedin.com/in/gouravpathak88</a>
+  </div>
+  <div class="avatar-wrap">
+    <div class="avatar"><img src="gourav-photo.jpg" alt="Gourav Pathak"/></div>
+  </div>
+  <div class="scroll-cue">↓</div>
+</section>
+
+<!-- KPIs -->
+<section id="kpis">
+  <div class="section-head reveal">
+    <span class="section-tag">// customer outcomes</span>
+    <h2 class="section-title">Numbers that retain &amp; expand.</h2>
+    <p class="section-subtitle">Three years of post-sale work, onboarding, adoption and expansion metrics moved across an enterprise portfolio.</p>
+  </div>
+  <div class="kpi-grid">
+    <div class="kpi-card reveal"><div class="kpi-num">110%</div><div class="kpi-label">Net Revenue Retention</div><div class="kpi-sub">on owned post-sale portfolio</div></div>
+    <div class="kpi-card reveal"><div class="kpi-num">2×</div><div class="kpi-label">Faster time-to-value</div><div class="kpi-sub">re-engineered onboarding</div></div>
+    <div class="kpi-card reveal"><div class="kpi-num">180%</div><div class="kpi-label">Expansion target attainment</div><div class="kpi-sub">cross-sell &amp; upsell motions</div></div>
+    <div class="kpi-card reveal"><div class="kpi-num">40%</div><div class="kpi-label">of company growth</div><div class="kpi-sub">driven from owned book</div></div>
+    <div class="kpi-card reveal"><div class="kpi-num">30</div><div class="kpi-label">Enterprise accounts</div><div class="kpi-sub">co-owned with Account Managers</div></div>
+    <div class="kpi-card reveal"><div class="kpi-num">3,000+</div><div class="kpi-label">Customers nurtured</div><div class="kpi-sub">personalised lifecycle touches</div></div>
+    <div class="kpi-card reveal"><div class="kpi-num">$2M</div><div class="kpi-label">Expansion pipeline</div><div class="kpi-sub">surfaced from CS signals</div></div>
+    <div class="kpi-card reveal"><div class="kpi-num long">$8M → $20M</div><div class="kpi-label">ARR journey</div><div class="kpi-sub">CS motions aligned to revenue</div></div>
+  </div>
+</section>
+
+<!-- Experience -->
+<section id="experience">
+  <div class="section-head reveal">
+    <span class="section-tag">// experience</span>
+    <h2 class="section-title">Customer-facing, end to end.</h2>
+    <p class="section-subtitle">Four years across green tech, HR tech and SaaS, moving from sales conversations into post-sale ownership: onboarding, adoption, retention and expansion.</p>
+  </div>
+
+  <div class="timeline">
+
+    <div class="exp-item reveal">
+      <div class="exp-card">
+        <div class="exp-head">
+          <div class="exp-role">Lead GTM Engineer × Growth</div>
+          <div class="exp-date">FEB 2026 · PRESENT · 1Y</div>
+        </div>
+        <div class="exp-company"><b>Greenly</b>, SaaS · B-Corp · Green Tech</div>
+        <ul class="exp-bullets">
+          <li>Owned post-sale customer relationships across a portfolio of accounts, driving <b style="color:var(--text)">40% of total company growth</b> with <b style="color:var(--text)">110% NRR</b>.</li>
+          <li>Co-managed a book of <b style="color:var(--text)">30 enterprise accounts</b> alongside Account Managers, running QBRs, executive alignment and renewal strategy.</li>
+          <li>Engineered customer lifecycle touch-points across <b style="color:var(--text)">3,000+ customers</b> with personalised outreach (Clay, n8n, HubSpot), surfacing <b style="color:var(--text)">$2M in expansion pipeline</b>.</li>
+          <li>Built the live customer-intelligence layer used by the CSM team to spot upsell, churn-risk and adoption signals in real time.</li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="exp-item reveal">
+      <div class="exp-card">
+        <div class="exp-head">
+          <div class="exp-role">Customer Engagement Manager</div>
+          <div class="exp-date">JUL 2024 · JUL 2025 · 1Y</div>
+        </div>
+        <div class="exp-company"><b>Greenly</b>, SaaS · B-Corp · Green Tech</div>
+        <ul class="exp-bullets">
+          <li>Managed end-to-end onboarding workflows for new customers, <b style="color:var(--text)">cutting time-to-first-value by 2×</b> through clearer milestones, kickoff structure and adoption signals.</li>
+          <li>Delivered monthly product proficiency training and sourced cross-sell opportunities, <b style="color:var(--text)">180% expansion target attainment</b>.</li>
+          <li>Acted as the customer's voice internally, running market research and feeding insights into product roadmap and CS tooling investments.</li>
+          <li>Reduced churn risk by surfacing health-score deterioration early and engineering the right intervention plays with AMs.</li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="exp-item reveal">
+      <div class="exp-card">
+        <div class="exp-head">
+          <div class="exp-role">Business Development Representative</div>
+          <div class="exp-date">JAN 2023 · JUN 2024 · 1.5Y</div>
+        </div>
+        <div class="exp-company"><b>Efficient IP</b> + <b>ImpactPool</b>, SaaS &amp; HR Tech</div>
+        <ul class="exp-bullets">
+          <li>Prospected targeted accounts and generated pipeline through multi-channel outreach.</li>
+          <li>Adapted messaging to roles, pain points, and industry context.</li>
+          <li>Qualified leads and scheduled discovery calls for AEs.</li>
+          <li>Consistently hit activity and meeting targets.</li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="exp-item reveal">
+      <div class="exp-card">
+        <div class="exp-head">
+          <div class="exp-role">Revenue Operations, Internship</div>
+          <div class="exp-date">APR 2022 · OCT 2022 · 6 MO</div>
+        </div>
+        <div class="exp-company"><b>Optimy</b>, SaaS · Green Tech</div>
+        <ul class="exp-bullets">
+          <li>Managed end-to-end data analysis of the SDR function.</li>
+          <li>Built and maintained live SDR KPI dashboards (CVR, velocity, etc.).</li>
+          <li>Implemented Looker visualisations for decision-making.</li>
+          <li>Coordinated cross-team to refine qualification criteria.</li>
+        </ul>
+      </div>
+    </div>
+
+  </div>
+</section>
+
+<!-- Workflows -->
+<section id="workflows">
+  <div class="section-head reveal">
+    <span class="section-tag">// success motions</span>
+    <h2 class="section-title">Playbooks that retain &amp; expand.</h2>
+    <p class="section-subtitle">The post-sale motions I've designed and shipped, onboarding journeys, health-score signals and expansion plays that keep customers progressing.</p>
+  </div>
+
+  <div class="workflow-grid">
+
+    <div class="wf-card reveal">
+      <div class="wf-icon">
+        <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M9 12l2 2 4-4"/><path d="M21 12c0 4.97-4.03 9-9 9s-9-4.03-9-9 4.03-9 9-9c2.5 0 4.76 1.02 6.39 2.66"/></svg>
+      </div>
+      <div class="wf-title">Onboarding Velocity Track</div>
+      <div class="wf-desc">Re-engineered the post-sale handoff, kickoff structure, milestone tracking and automated nudges that get customers to first value before momentum fades.</div>
+      <div class="wf-flow">
+        <span>HubSpot</span><span class="arrow">→</span><span>Intercom</span><span class="arrow">→</span><span>Default</span><span class="arrow">→</span><span>Looker</span>
+      </div>
+      <div class="wf-result">↳ 2× faster TTFV</div>
+    </div>
+
+    <div class="wf-card reveal">
+      <div class="wf-icon">
+        <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="22 12 18 12 15 21 9 3 6 12 2 12"/></svg>
+      </div>
+      <div class="wf-title">Customer Health Signal Layer</div>
+      <div class="wf-desc">Product + CRM signals scored and routed to CSMs in real time, surfacing churn risk, adoption gaps and expansion moments before the next QBR.</div>
+      <div class="wf-flow">
+        <span>Amplitude</span><span class="arrow">→</span><span>Cargo</span><span class="arrow">→</span><span>HubSpot</span><span class="arrow">→</span><span>Slack</span>
+      </div>
+      <div class="wf-result">↳ 110% NRR</div>
+    </div>
+
+    <div class="wf-card reveal">
+      <div class="wf-icon">
+        <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="12" y1="20" x2="12" y2="10"/><line x1="18" y1="20" x2="18" y2="4"/><line x1="6" y1="20" x2="6" y2="16"/></svg>
+      </div>
+      <div class="wf-title">Expansion &amp; Upsell Engine</div>
+      <div class="wf-desc">Triggered cross-sell &amp; upsell plays that fire on the right product signal, turning successful adoption into expansion conversations.</div>
+      <div class="wf-flow">
+        <span>HubSpot</span><span class="arrow">→</span><span>Clay</span><span class="arrow">→</span><span>n8n</span><span class="arrow">→</span><span>CSM</span>
+      </div>
+      <div class="wf-result">↳ $2M expansion pipeline</div>
+    </div>
+
+    <div class="wf-card reveal">
+      <div class="wf-icon">
+        <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><circle cx="12" cy="12" r="6"/><circle cx="12" cy="12" r="2"/></svg>
+      </div>
+      <div class="wf-title">Lifecycle Touch Engine</div>
+      <div class="wf-desc">Personalised lifecycle communications across 3,000+ customers, segmentation, enrichment and trigger-based outreach calibrated to each stage of the journey.</div>
+      <div class="wf-flow">
+        <span>HubSpot</span><span class="arrow">→</span><span>Clay</span><span class="arrow">→</span><span>Lemlist</span><span class="arrow">→</span><span>Intercom</span>
+      </div>
+      <div class="wf-result">↳ Personal at scale</div>
+    </div>
+
+    <div class="wf-card reveal">
+      <div class="wf-icon">
+        <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 3v18h18"/><path d="M7 14l4-4 3 3 5-6"/></svg>
+      </div>
+      <div class="wf-title">Portfolio Health Dashboards</div>
+      <div class="wf-desc">Always-on view of the book, adoption, health score, expansion and renewal pipeline, replacing weekly export-and-pivot rituals.</div>
+      <div class="wf-flow">
+        <span>HubSpot</span><span class="arrow">→</span><span>Sheets</span><span class="arrow">→</span><span>Looker Studio</span>
+      </div>
+      <div class="wf-result">↳ Decisions in hours, not weeks</div>
+    </div>
+
+    <div class="wf-card reveal">
+      <div class="wf-icon">
+        <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M23 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/></svg>
+      </div>
+      <div class="wf-title">Customer Education Loop</div>
+      <div class="wf-desc">Monthly proficiency training, knowledge nudges and feedback collection, closing the gap between feature shipped and feature adopted.</div>
+      <div class="wf-flow">
+        <span>Intercom</span><span class="arrow">→</span><span>HubSpot</span><span class="arrow">→</span><span>Product</span>
+      </div>
+      <div class="wf-result">↳ 180% expansion attainment</div>
+    </div>
+
+  </div>
+</section>
+
+<!-- Skills -->
+<section id="skills">
+  <div class="section-head reveal">
+    <span class="section-tag">// the toolkit</span>
+    <h2 class="section-title">Stack &amp; strengths.</h2>
+    <p class="section-subtitle">The technical surface area, the soft layer, and the operating tools.</p>
+  </div>
+
+  <div class="skills-grid">
+    <div class="skill-group reveal">
+      <h3>Customer Success</h3>
+      <div class="chip-list">
+        <span class="chip">Onboarding Design</span>
+        <span class="chip">Adoption &amp; TTFV</span>
+        <span class="chip">Retention &amp; Renewals</span>
+        <span class="chip">Upsell &amp; Cross-sell</span>
+        <span class="chip">Health Scoring</span>
+        <span class="chip">QBRs &amp; Exec Alignment</span>
+        <span class="chip">Voice of Customer</span>
+        <span class="chip">CRM Administration</span>
+        <span class="chip">CS Analytics &amp; Reporting</span>
+      </div>
+    </div>
+
+    <div class="skill-group reveal">
+      <h3>Tools</h3>
+      <div class="chip-list">
+        <span class="chip">HubSpot</span>
+        <span class="chip">Outreach</span>
+        <span class="chip">Lemlist</span>
+        <span class="chip">n8n</span>
+        <span class="chip">Cargo</span>
+        <span class="chip">Intercom</span>
+        <span class="chip">Clay</span>
+        <span class="chip">Captain Data</span>
+        <span class="chip">Amplitude</span>
+        <span class="chip">Looker Studio</span>
+        <span class="chip">Google Sheets</span>
+        <span class="chip">LeadData</span>
+        <span class="chip">Chili Piper</span>
+        <span class="chip">Default</span>
+        <span class="chip">LinkedIn Sales Nav</span>
+        <span class="chip">Apollo</span>
+      </div>
+    </div>
+
+    <div class="skill-group reveal">
+      <h3>Operating</h3>
+      <div class="chip-list">
+        <span class="chip">Multi-Channel Selling</span>
+        <span class="chip">Cross-functional Mgmt</span>
+        <span class="chip">Assertiveness</span>
+        <span class="chip">Problem Solving</span>
+        <span class="chip">Logical &amp; Analytical</span>
+        <span class="chip">Structured Comms</span>
+      </div>
+    </div>
+
+    <div class="skill-group reveal">
+      <h3>Languages</h3>
+      <div class="lang-list">
+        <div class="lang-row"><span>English</span><span class="level">Native</span></div>
+        <div class="lang-row"><span>Hindi</span><span class="level">Native</span></div>
+        <div class="lang-row"><span>French</span><span class="level">A2</span></div>
+        <div class="lang-row"><span>Japanese</span><span class="level">A1</span></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- Education -->
+<section id="education">
+  <div class="section-head reveal">
+    <span class="section-tag">// education</span>
+    <h2 class="section-title">Where it started.</h2>
+  </div>
+  <div class="edu-grid">
+
+    <div class="edu-card reveal">
+      <div class="edu-icon">
+        <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M22 10v6M2 10l10-5 10 5-10 5z"/><path d="M6 12v5c3 3 9 3 12 0v-5"/></svg>
+      </div>
+      <div>
+        <div class="edu-degree">Master in International Business</div>
+        <div class="edu-school">EMLV · Paris, France</div>
+        <div class="edu-date">OCT 2021 · OCT 2022</div>
+      </div>
+    </div>
+
+    <div class="edu-card reveal">
+      <div class="edu-icon">
+        <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M22 10v6M2 10l10-5 10 5-10 5z"/><path d="M6 12v5c3 3 9 3 12 0v-5"/></svg>
+      </div>
+      <div>
+        <div class="edu-degree">Bachelor of Law · Business Law</div>
+        <div class="edu-school">University of Rajasthan · India</div>
+        <div class="edu-date">APR 2016 · JUL 2021</div>
+      </div>
+    </div>
+
+  </div>
+</section>
+
+<!-- Contact -->
+<section id="contact">
+  <div class="contact-card reveal">
+    <h2>Let's grow your customers.</h2>
+    <p>Open to Customer Success Manager, Onboarding Lead and Customer Engagement roles in Paris &amp; English-speaking markets.</p>
+    <div class="contact-grid">
+      <a class="contact-row" href="mailto:gouravpathak3311@gmail.com">
+        <span class="ic">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"/><polyline points="22,6 12,13 2,6"/></svg>
+        </span>
+        gouravpathak3311@gmail.com
+      </a>
+      <a class="contact-row" href="tel:+33767140115">
+        <span class="ic">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z"/></svg>
+        </span>
+        +33 7 67 14 01 15
+      </a>
+      <a class="contact-row" href="https://linkedin.com/in/gouravpathak88" target="_blank" rel="noopener">
+        <span class="ic">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor"><path d="M16 8a6 6 0 0 1 6 6v7h-4v-7a2 2 0 0 0-4 0v7h-4v-7a6 6 0 0 1 6-6z"/><rect x="2" y="9" width="4" height="12"/><circle cx="4" cy="4" r="2"/></svg>
+        </span>
+        linkedin.com/in/gouravpathak88
+      </a>
+      <a class="contact-row" href="Gourav-Pathak-CV.pdf" download>
+        <span class="ic">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>
+        </span>
+        Download PDF CV
+      </a>
+    </div>
+  </div>
+</section>
+
+<footer>
+  Gourav Pathak · Customer Success × Onboarding · Paris · <a href="mailto:gouravpathak3311@gmail.com">gouravpathak3311@gmail.com</a>
+</footer>
+
+<script>
+  // Sticky nav background on scroll
+  const nav = document.getElementById('topNav');
+  window.addEventListener('scroll', () => {
+    nav.classList.toggle('scrolled', window.scrollY > 30);
+  });
+
+  // Mobile nav toggle
+  const toggle = document.getElementById('navToggle');
+  const links = document.getElementById('navLinks');
+  toggle.addEventListener('click', () => links.classList.toggle('open'));
+  links.querySelectorAll('a').forEach(a => a.addEventListener('click', () => links.classList.remove('open')));
+
+  // Active nav link via IntersectionObserver
+  const sections = document.querySelectorAll('section[id]');
+  const navAnchors = document.querySelectorAll('.nav-links a');
+  const setActive = id => {
+    navAnchors.forEach(a => a.classList.toggle('active', a.getAttribute('href') === '#' + id));
+  };
+  const navObs = new IntersectionObserver((entries) => {
+    entries.forEach(e => { if (e.isIntersecting) setActive(e.target.id); });
+  }, { rootMargin: '-45% 0px -50% 0px' });
+  sections.forEach(s => navObs.observe(s));
+
+  // Reveal-on-scroll
+  const revealObs = new IntersectionObserver((entries) => {
+    entries.forEach(e => {
+      if (e.isIntersecting) { e.target.classList.add('in'); revealObs.unobserve(e.target); }
+    });
+  }, { threshold: 0.12 });
+  document.querySelectorAll('.reveal').forEach(el => revealObs.observe(el));
+</script>
+</body>
+</html>
